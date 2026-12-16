@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CatalogueManifest } from './CatalogueManifest.js';
+import type { BlueprintRecord } from './BlueprintRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,32 @@ import type {
 
 export namespace ProvenanceRecord {
   export type PropertyKeys =
-    | 'commitHash'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
+    | 'ontologyVerificationState'
     | 'originProject'
-    | 'provenanceId'
     | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'sourcePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogueManifest: CatalogueManifest.ObjectSet;
+    readonly blueprintRecord: BlueprintRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommitHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commitHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +55,12 @@ export namespace ProvenanceRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,21 +82,27 @@ export namespace ProvenanceRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OriginProject'
      */
     readonly originProject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceId'
-     */
-    readonly provenanceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'RecordedAt'
      */
     readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProvenanceRecord';
-  primaryKeyApiName: 'provenanceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProvenanceRecord.ObjectSet;
     props: ProvenanceRecord.Props;
     linksType: ProvenanceRecord.Links;
     strictProps: ProvenanceRecord.StrictProps;
-    requiredProps: 'provenanceId';
+    requiredProps: 'entityId';
     apiName: 'ProvenanceRecord';
-    description: 'Datom-level provenance entry recording the origin of a repository artifact, including source path and verification status.';
+    description: 'A datom-level provenance assertion linking the catalogue to its origin repository path.';
     displayName: 'Provenance Record';
     icon: {
       type: 'blueprint';
@@ -146,24 +160,24 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogueManifest: $ObjectMetadata.Link<CatalogueManifest, true>;
+      blueprintRecord: $ObjectMetadata.Link<BlueprintRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provenanceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommitHash'
+       *   display name: 'CanonicalTargetId'
        */
-      commitHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +190,12 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +217,27 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OriginProject'
        */
       originProject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceId'
-       */
-      provenanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'RecordedAt'
        */
       recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.ProvenanceRecord';
     status: 'ACTIVE';
-    titleProperty: 'provenanceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const ProvenanceRecord = {
   type: 'object',
   apiName: 'ProvenanceRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provenanceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProvenanceRecord',

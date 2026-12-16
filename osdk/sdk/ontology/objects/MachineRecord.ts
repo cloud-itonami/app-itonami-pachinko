@@ -17,17 +17,18 @@ import type {
 
 export namespace MachineRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'machineId'
-    | 'machineName'
+    | 'machineCode'
     | 'machineType'
-    | 'manufacturer'
+    | 'ontologyVerificationState'
     | 'releaseYear'
-    | 'topicEntryId'
+    | 'repositoryAnchorId'
+    | 'topicCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,6 +37,12 @@ export namespace MachineRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +58,12 @@ export namespace MachineRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -63,21 +76,9 @@ export namespace MachineRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MachineCode'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MachineId'
-     */
-    readonly machineId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'MachineName'
-     */
-    readonly machineName: $PropType['string'] | undefined;
+    readonly machineCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +88,9 @@ export namespace MachineRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Manufacturer'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manufacturer: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +100,15 @@ export namespace MachineRecord {
     /**
      *   property status: active
      *
-     *   display name: 'TopicEntryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly topicEntryId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopicCount'
+     */
+    readonly topicCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +142,17 @@ export interface MachineRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MachineRecord';
-  primaryKeyApiName: 'machineId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MachineRecord.ObjectSet;
     props: MachineRecord.Props;
     linksType: MachineRecord.Links;
     strictProps: MachineRecord.StrictProps;
-    requiredProps: 'machineId';
+    requiredProps: 'entityId';
     apiName: 'MachineRecord';
-    description: 'A pachinko or pachislot machine model from the source machine database used to generate topics.';
-    displayName: 'Pachinko/Pachislot Machine';
+    description: 'A pachinko or pachislot machine entry from the source machine database.';
+    displayName: 'Machine Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface MachineRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       topicEntries: $ObjectMetadata.Link<TopicEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'machineId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +193,12 @@ export interface MachineRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,21 +211,9 @@ export interface MachineRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MachineCode'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MachineId'
-       */
-      machineId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MachineName'
-       */
-      machineName: $PropertyDef<'string', 'nullable', 'single'>;
+      machineCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +223,9 @@ export interface MachineRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Manufacturer'
+       *   display name: 'OntologyVerificationState'
        */
-      manufacturer: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +235,15 @@ export interface MachineRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TopicEntryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      topicEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopicCount'
+       */
+      topicCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface MachineRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.MachineRecord';
     status: 'ACTIVE';
-    titleProperty: 'machineId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const MachineRecord = {
   type: 'object',
   apiName: 'MachineRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'machineId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MachineRecord',

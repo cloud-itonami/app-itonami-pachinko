@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ProvenanceRecord } from './ProvenanceRecord.js';
 import type { CatalogueManifest } from './CatalogueManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,20 +19,23 @@ import type {
 export namespace BlueprintRecord {
   export type PropertyKeys =
     | 'blueprintId'
-    | 'blueprintName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'domainSlug'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isicRev5Code'
-    | 'language'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogueManifest: CatalogueManifest.ObjectSet;
+    readonly catalogueManifests: CatalogueManifest.ObjectSet;
+    readonly provenanceRecords: $SingleLinkAccessor<ProvenanceRecord>;
   }
 
   export interface Props {
@@ -40,13 +44,13 @@ export namespace BlueprintRecord {
      *
      *   display name: 'BlueprintId'
      */
-    readonly blueprintId: $PropType['string'];
+    readonly blueprintId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +72,12 @@ export namespace BlueprintRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -86,15 +96,21 @@ export namespace BlueprintRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface BlueprintRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'BlueprintRecord';
-  primaryKeyApiName: 'blueprintId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: BlueprintRecord.ObjectSet;
     props: BlueprintRecord.Props;
     linksType: BlueprintRecord.Links;
     strictProps: BlueprintRecord.StrictProps;
-    requiredProps: 'blueprintId';
+    requiredProps: 'entityId';
     apiName: 'BlueprintRecord';
-    description: 'Classification and domain metadata from blueprint.edn used by the itonami registry.';
+    description: 'An itonami blueprint.edn registration entry classifying the repository under ISIC Rev.5.';
     displayName: 'Blueprint Record';
     icon: {
       type: 'blueprint';
@@ -146,16 +162,17 @@ export interface BlueprintRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogueManifest: $ObjectMetadata.Link<CatalogueManifest, true>;
+      catalogueManifests: $ObjectMetadata.Link<CatalogueManifest, true>;
+      provenanceRecords: $ObjectMetadata.Link<ProvenanceRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'blueprintId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -163,13 +180,13 @@ export interface BlueprintRecord extends $ObjectTypeDefinition {
        *
        *   display name: 'BlueprintId'
        */
-      blueprintId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintName'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,6 +208,12 @@ export interface BlueprintRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +232,21 @@ export interface BlueprintRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'OntologyVerificationState'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +262,7 @@ export interface BlueprintRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.BlueprintRecord';
     status: 'ACTIVE';
-    titleProperty: 'blueprintId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const BlueprintRecord = {
   type: 'object',
   apiName: 'BlueprintRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'blueprintId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.BlueprintRecord',

@@ -2,7 +2,7 @@
   "actionTypes": {
     "flag-duplicate-topic-entry": {
       "apiName": "flag-duplicate-topic-entry",
-      "description": "Marks a TopicEntry as a duplicate by setting isDuplicate to true when its topicId matches another entry.",
+      "description": "Marks a TopicEntry as duplicate when its topicId already exists in the catalogue.",
       "displayName": "Flag Duplicate Topic Entry",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cataloguePosition": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CataloguePosition",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -91,40 +118,40 @@
             }
           }
         },
-        "manifestId": {
+        "isDuplicate": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ManifestId",
+          "displayName": "IsDuplicate",
           "required": false,
           "typeClasses": []
         },
-        "publishedAt": {
+        "machineName": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "MachineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "topicEntryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TopicEntryId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "topicId": {
@@ -161,24 +188,6 @@
           "description": "",
           "displayName": "ValidationDigest",
           "required": true,
-          "typeClasses": []
-        },
-        "videoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VideoId",
-          "required": false,
-          "typeClasses": []
-        },
-        "youtubeVideoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "YoutubeVideoId",
-          "required": false,
           "typeClasses": []
         }
       },
@@ -187,7 +196,7 @@
     },
     "publish-topic-entry": {
       "apiName": "publish-topic-entry",
-      "description": "Updates a TopicEntry from pending status to published, setting videoId, youtubeVideoId, and publishedAt.",
+      "description": "Promotes a TopicEntry from draft to published state within the catalogue.",
       "displayName": "Publish Topic Entry",
       "operations": [
         {
@@ -196,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cataloguePosition": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CataloguePosition",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -211,6 +238,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,40 +312,40 @@
             }
           }
         },
-        "manifestId": {
+        "isDuplicate": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ManifestId",
+          "displayName": "IsDuplicate",
           "required": false,
           "typeClasses": []
         },
-        "publishedAt": {
+        "machineName": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "MachineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "topicEntryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TopicEntryId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "topicId": {
@@ -347,24 +383,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "videoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VideoId",
-          "required": false,
-          "typeClasses": []
-        },
-        "youtubeVideoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "YoutubeVideoId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-topic-entry",
@@ -372,7 +390,7 @@
     },
     "register-blueprint": {
       "apiName": "register-blueprint",
-      "description": "Creates or updates a BlueprintRecord with ISIC Rev.5 classification and domain metadata from blueprint.edn.",
+      "description": "Creates or updates a BlueprintRecord with ISIC Rev.5 classification for the repository.",
       "displayName": "Register Blueprint",
       "operations": [
         {
@@ -390,13 +408,13 @@
           "required": true,
           "typeClasses": []
         },
-        "blueprintName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlueprintName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -423,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -497,12 +524,12 @@
           "required": true,
           "typeClasses": []
         },
-        "language": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Language",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -512,6 +539,15 @@
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -539,7 +575,7 @@
     },
     "run-catalogue-verification": {
       "apiName": "run-catalogue-verification",
-      "description": "Creates a new VerificationRun record capturing the exit code and violation count from verify-catalog.kotoba.",
+      "description": "Executes scripts/verify-catalog.kotoba and records the exit code and violation count.",
       "displayName": "Run Catalogue Verification",
       "operations": [
         {
@@ -548,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -563,6 +608,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -646,6 +700,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "ranAt": {
           "dataType": {
             "type": "timestamp"
@@ -655,13 +718,13 @@
           "required": false,
           "typeClasses": []
         },
-        "scriptPath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScriptPath",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -682,22 +745,13 @@
           "required": true,
           "typeClasses": []
         },
-        "verificationRunId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerificationRunId",
-          "required": true,
-          "typeClasses": []
-        },
-        "violationCount": {
+        "violationsFound": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ViolationCount",
-          "required": false,
+          "displayName": "ViolationsFound",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -706,7 +760,7 @@
     },
     "verify-provenance-path": {
       "apiName": "verify-provenance-path",
-      "description": "Attempts to resolve the originProject path from this checkout and updates isVerified accordingly.",
+      "description": "Attempts to resolve the origin project path and sets isVerified accordingly.",
       "displayName": "Verify Provenance Path",
       "operations": [
         {
@@ -715,12 +769,12 @@
         }
       ],
       "parameters": {
-        "commitHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommitHash",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -739,6 +793,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -813,6 +876,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "originProject": {
           "dataType": {
             "type": "string"
@@ -822,21 +894,21 @@
           "required": true,
           "typeClasses": []
         },
-        "provenanceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProvenanceId",
-          "required": true,
-          "typeClasses": []
-        },
         "recordedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -874,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-pachinko under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BlueprintRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,10 +1057,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "catalogueManifest",
+          "apiName": "provenanceRecords",
+          "cardinality": "ONE",
+          "displayName": "provenanceRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProvenanceRecord.provenance-record-traces-to-blueprint.BlueprintRecord",
+          "objectTypeApiName": "ProvenanceRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "catalogueManifests",
           "cardinality": "MANY",
-          "displayName": "catalogueManifest",
-          "linkTypeRid": "ri.BlueprintRecord.blueprint-record-classifies-catalogue.CatalogueManifest",
+          "displayName": "catalogueManifests",
+          "linkTypeRid": "ri.BlueprintRecord.blueprint-record-classifies-manifest.CatalogueManifest",
           "objectTypeApiName": "CatalogueManifest",
           "status": "ACTIVE"
         }
@@ -1005,7 +1078,7 @@
         "aliases": [],
         "apiName": "BlueprintRecord",
         "datasources": [],
-        "description": "Classification and domain metadata from blueprint.edn used by the itonami registry.",
+        "description": "An itonami blueprint.edn registration entry classifying the repository under ISIC Rev.5.",
         "displayName": "Blueprint Record",
         "icon": {
           "color": "#2D72D2",
@@ -1013,7 +1086,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "blueprintId",
+        "primaryKey": "entityId",
         "properties": {
           "blueprintId": {
             "dataType": {
@@ -1027,12 +1100,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "blueprintName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlueprintName",
-            "rid": "ri.BlueprintRecord.blueprintName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BlueprintRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1075,6 +1148,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.BlueprintRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1111,12 +1196,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "language": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Language",
-            "rid": "ri.BlueprintRecord.language",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BlueprintRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1129,6 +1214,18 @@
             },
             "displayName": "RegisteredAt",
             "rid": "ri.BlueprintRecord.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BlueprintRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1162,14 +1259,14 @@
         },
         "rid": "ri.BlueprintRecord",
         "status": "ACTIVE",
-        "titleProperty": "blueprintId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CatalogueManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1186,29 +1283,20 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "provenanceRecords",
-          "cardinality": "ONE",
-          "displayName": "provenanceRecords",
-          "foreignKeyPropertyApiName": "provenanceId",
-          "linkTypeRid": "ri.ProvenanceRecord.provenance-record-covers-catalogue.CatalogueManifest",
-          "objectTypeApiName": "ProvenanceRecord",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "verificationRuns",
           "cardinality": "ONE",
           "displayName": "verificationRuns",
-          "foreignKeyPropertyApiName": "verificationRunId",
-          "linkTypeRid": "ri.VerificationRun.verification-run-validates-catalogue.CatalogueManifest",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VerificationRun.verification-run-validates-manifest.CatalogueManifest",
           "objectTypeApiName": "VerificationRun",
           "status": "ACTIVE"
         },
         {
-          "apiName": "blueprintRecords",
+          "apiName": "blueprintRecord",
           "cardinality": "ONE",
-          "displayName": "blueprintRecords",
-          "foreignKeyPropertyApiName": "blueprintId",
-          "linkTypeRid": "ri.BlueprintRecord.blueprint-record-classifies-catalogue.CatalogueManifest",
+          "displayName": "blueprintRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BlueprintRecord.blueprint-record-classifies-manifest.CatalogueManifest",
           "objectTypeApiName": "BlueprintRecord",
           "status": "ACTIVE"
         }
@@ -1217,7 +1305,7 @@
         "aliases": [],
         "apiName": "CatalogueManifest",
         "datasources": [],
-        "description": "Top-level metadata for the JSON-LD ItemList catalogue file, including counts and provenance.",
+        "description": "Top-level metadata for the yukkkuri-pachinko-topics.jsonld catalogue file.",
         "displayName": "Catalogue Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1225,14 +1313,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "manifestId",
+        "primaryKey": "entityId",
         "properties": {
-          "blueprintId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlueprintId",
-            "rid": "ri.CatalogueManifest.blueprintId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CatalogueManifest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1263,24 +1351,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "distinctTopicCount": {
+          "distinctTopicIds": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "DistinctTopicCount",
-            "rid": "ri.CatalogueManifest.distinctTopicCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "duplicateCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DuplicateCount",
-            "rid": "ri.CatalogueManifest.duplicateCount",
+            "displayName": "DistinctTopicIds",
+            "rid": "ri.CatalogueManifest.distinctTopicIds",
             "status": {
               "type": "active"
             },
@@ -1293,6 +1369,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CatalogueManifest.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CatalogueManifest.entityId",
             "status": {
               "type": "active"
             },
@@ -1323,18 +1411,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.CatalogueManifest.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1347,36 +1423,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestId",
-            "rid": "ri.CatalogueManifest.manifestId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CatalogueManifest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceId",
-            "rid": "ri.CatalogueManifest.provenanceId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CatalogueManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicCount": {
+          "snapshotCommit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SnapshotCommit",
+            "rid": "ri.CatalogueManifest.snapshotCommit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalRows": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TopicCount",
-            "rid": "ri.CatalogueManifest.topicCount",
+            "displayName": "TotalRows",
+            "rid": "ri.CatalogueManifest.totalRows",
             "status": {
               "type": "active"
             },
@@ -1406,30 +1494,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationRunId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationRunId",
-            "rid": "ri.CatalogueManifest.verificationRunId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CatalogueManifest",
         "status": "ACTIVE",
-        "titleProperty": "manifestId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MachineRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1441,7 +1517,7 @@
           "apiName": "topicEntries",
           "cardinality": "ONE",
           "displayName": "topicEntries",
-          "foreignKeyPropertyApiName": "topicEntryId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TopicEntry.topic-entry-belongs-to-machine.MachineRecord",
           "objectTypeApiName": "TopicEntry",
           "status": "ACTIVE"
@@ -1451,16 +1527,28 @@
         "aliases": [],
         "apiName": "MachineRecord",
         "datasources": [],
-        "description": "A pachinko or pachislot machine model from the source machine database used to generate topics.",
-        "displayName": "Pachinko/Pachislot Machine",
+        "description": "A pachinko or pachislot machine entry from the source machine database.",
+        "displayName": "Machine Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "machineId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MachineRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1479,6 +1567,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MachineRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MachineRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1509,36 +1609,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.MachineRecord.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "machineId": {
+          "machineCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MachineId",
-            "rid": "ri.MachineRecord.machineId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "machineName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MachineName",
-            "rid": "ri.MachineRecord.machineName",
+            "displayName": "MachineCode",
+            "rid": "ri.MachineRecord.machineCode",
             "status": {
               "type": "active"
             },
@@ -1557,12 +1633,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manufacturer": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Manufacturer",
-            "rid": "ri.MachineRecord.manufacturer",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MachineRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1581,12 +1657,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicEntryId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TopicEntryId",
-            "rid": "ri.MachineRecord.topicEntryId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MachineRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topicCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TopicCount",
+            "rid": "ri.MachineRecord.topicCount",
             "status": {
               "type": "active"
             },
@@ -1620,14 +1708,14 @@
         },
         "rid": "ri.MachineRecord",
         "status": "ACTIVE",
-        "titleProperty": "machineId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProvenanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1636,11 +1724,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "catalogueManifest",
+          "apiName": "blueprintRecord",
           "cardinality": "MANY",
-          "displayName": "catalogueManifest",
-          "linkTypeRid": "ri.ProvenanceRecord.provenance-record-covers-catalogue.CatalogueManifest",
-          "objectTypeApiName": "CatalogueManifest",
+          "displayName": "blueprintRecord",
+          "linkTypeRid": "ri.ProvenanceRecord.provenance-record-traces-to-blueprint.BlueprintRecord",
+          "objectTypeApiName": "BlueprintRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1648,7 +1736,7 @@
         "aliases": [],
         "apiName": "ProvenanceRecord",
         "datasources": [],
-        "description": "Datom-level provenance entry recording the origin of a repository artifact, including source path and verification status.",
+        "description": "A datom-level provenance assertion linking the catalogue to its origin repository path.",
         "displayName": "Provenance Record",
         "icon": {
           "color": "#2D72D2",
@@ -1656,14 +1744,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "provenanceId",
+        "primaryKey": "entityId",
         "properties": {
-          "commitHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommitHash",
-            "rid": "ri.ProvenanceRecord.commitHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvenanceRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1688,6 +1776,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ProvenanceRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ProvenanceRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1730,6 +1830,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvenanceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "originProject": {
             "dataType": {
               "type": "string"
@@ -1742,24 +1854,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProvenanceId",
-            "rid": "ri.ProvenanceRecord.provenanceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "recordedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RecordedAt",
             "rid": "ri.ProvenanceRecord.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvenanceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1805,14 +1917,14 @@
         },
         "rid": "ri.ProvenanceRecord",
         "status": "ACTIVE",
-        "titleProperty": "provenanceId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TopicEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1832,9 +1944,27 @@
           "apiName": "catalogueManifest",
           "cardinality": "ONE",
           "displayName": "catalogueManifest",
-          "foreignKeyPropertyApiName": "manifestId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CatalogueManifest.catalogue-manifest-contains-topic-entry.TopicEntry",
           "objectTypeApiName": "CatalogueManifest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.pachinko-topic-catalogue-to-repository-anchor.TopicEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.pachinko-topic-catalogue-to-canonical-parent.TopicEntry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1842,16 +1972,40 @@
         "aliases": [],
         "apiName": "TopicEntry",
         "datasources": [],
-        "description": "A single row in the JSON-LD ItemList catalogue representing one video topic for the Yukkuri Pachinko channel.",
-        "displayName": "Video Topic Entry",
+        "description": "A single video topic row from the yukkkuri-pachinko catalogue (576 rows, 531 distinct topicIds).",
+        "displayName": "Topic Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "topicEntryId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TopicEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cataloguePosition": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CataloguePosition",
+            "rid": "ri.TopicEntry.cataloguePosition",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1870,6 +2024,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TopicEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TopicEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1900,48 +2066,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestId": {
+          "isDuplicate": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ManifestId",
-            "rid": "ri.TopicEntry.manifestId",
+            "displayName": "IsDuplicate",
+            "rid": "ri.TopicEntry.isDuplicate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "machineName": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.TopicEntry.publishedAt",
+            "displayName": "MachineName",
+            "rid": "ri.TopicEntry.machineName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.TopicEntry.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TopicEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicEntryId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TopicEntryId",
-            "rid": "ri.TopicEntry.topicEntryId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TopicEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1995,42 +2161,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "videoId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VideoId",
-            "rid": "ri.TopicEntry.videoId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "youtubeVideoId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "YoutubeVideoId",
-            "rid": "ri.TopicEntry.youtubeVideoId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TopicEntry",
         "status": "ACTIVE",
-        "titleProperty": "topicEntryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VerificationRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2042,7 +2184,7 @@
           "apiName": "catalogueManifest",
           "cardinality": "MANY",
           "displayName": "catalogueManifest",
-          "linkTypeRid": "ri.VerificationRun.verification-run-validates-catalogue.CatalogueManifest",
+          "linkTypeRid": "ri.VerificationRun.verification-run-validates-manifest.CatalogueManifest",
           "objectTypeApiName": "CatalogueManifest",
           "status": "ACTIVE"
         }
@@ -2051,16 +2193,28 @@
         "aliases": [],
         "apiName": "VerificationRun",
         "datasources": [],
-        "description": "A single execution of the verify-catalog.kotoba script against the catalogue, recording pass/fail state.",
-        "displayName": "Catalogue Verification Run",
+        "description": "A single execution of the kotoba catalogue verification script (scripts/verify-catalog.kotoba).",
+        "displayName": "Verification Run",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verificationRunId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VerificationRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2079,6 +2233,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.VerificationRun.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.VerificationRun.entityId",
             "status": {
               "type": "active"
             },
@@ -2133,6 +2299,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VerificationRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ranAt": {
             "dataType": {
               "type": "timestamp"
@@ -2145,12 +2323,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scriptPath": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScriptPath",
-            "rid": "ri.VerificationRun.scriptPath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VerificationRun.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2181,24 +2359,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationRunId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationRunId",
-            "rid": "ri.VerificationRun.verificationRunId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "violationCount": {
+          "violationsFound": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ViolationCount",
-            "rid": "ri.VerificationRun.violationCount",
+            "displayName": "ViolationsFound",
+            "rid": "ri.VerificationRun.violationsFound",
             "status": {
               "type": "active"
             },
@@ -2208,57 +2374,179 @@
         },
         "rid": "ri.VerificationRun",
         "status": "ACTIVE",
-        "titleProperty": "verificationRunId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "pachinkoTopicCatalogueGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "pachinkoTopicCatalogueGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.pachinko-topic-catalogue-to-repository-anchor.TopicEntry",
+          "objectTypeApiName": "TopicEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "pachinkoTopicCatalogueDomainItems",
+          "cardinality": "MANY",
+          "displayName": "pachinkoTopicCatalogueDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.pachinko-topic-catalogue-to-canonical-parent.TopicEntry",
+          "objectTypeApiName": "TopicEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPachinko",
-    "description": "Ontology for the 576-line video topic catalogue generated from pachinko/pachislot machine databases for the @yukkuri-pachinkoch YouTube channel, tracking topics, machines, provenance, and verification",
+    "description": "Ontology for the yukkkuri-pachinko video topic catalogue, its machine records, provenance chain, blueprint registration, and verification runs.",
     "displayName": "Yukkuri Pachinko Topic Catalogue",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-pachinko-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

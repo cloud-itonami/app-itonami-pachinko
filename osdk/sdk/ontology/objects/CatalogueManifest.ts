@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TopicEntry } from './TopicEntry.js';
-import type { ProvenanceRecord } from './ProvenanceRecord.js';
 import type { VerificationRun } from './VerificationRun.js';
 import type { BlueprintRecord } from './BlueprintRecord.js';
 import type {
@@ -20,26 +19,24 @@ import type {
 
 export namespace CatalogueManifest {
   export type PropertyKeys =
-    | 'blueprintId'
+    | 'canonicalTargetId'
     | 'cataloguePath'
     | 'createdAt'
-    | 'distinctTopicCount'
-    | 'duplicateCount'
+    | 'distinctTopicIds'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'fileSizeBytes'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'manifestId'
-    | 'provenanceId'
-    | 'topicCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapshotCommit'
+    | 'totalRows'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationRunId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly blueprintRecords: $SingleLinkAccessor<BlueprintRecord>;
-    readonly provenanceRecords: $SingleLinkAccessor<ProvenanceRecord>;
+    readonly blueprintRecord: $SingleLinkAccessor<BlueprintRecord>;
     readonly topicEntries: TopicEntry.ObjectSet;
     readonly verificationRuns: $SingleLinkAccessor<VerificationRun>;
   }
@@ -48,9 +45,9 @@ export namespace CatalogueManifest {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +63,21 @@ export namespace CatalogueManifest {
     /**
      *   property status: active
      *
-     *   display name: 'DistinctTopicCount'
+     *   display name: 'DistinctTopicIds'
      */
-    readonly distinctTopicCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DuplicateCount'
-     */
-    readonly duplicateCount: $PropType['integer'] | undefined;
+    readonly distinctTopicIds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -96,33 +93,33 @@ export namespace CatalogueManifest {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly provenanceId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopicCount'
+     *   display name: 'SnapshotCommit'
      */
-    readonly topicCount: $PropType['integer'] | undefined;
+    readonly snapshotCommit: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalRows'
+     */
+    readonly totalRows: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -135,12 +132,6 @@ export namespace CatalogueManifest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationRunId'
-     */
-    readonly verificationRunId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -162,16 +153,16 @@ export interface CatalogueManifest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CatalogueManifest';
-  primaryKeyApiName: 'manifestId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CatalogueManifest.ObjectSet;
     props: CatalogueManifest.Props;
     linksType: CatalogueManifest.Links;
     strictProps: CatalogueManifest.StrictProps;
-    requiredProps: 'manifestId';
+    requiredProps: 'entityId';
     apiName: 'CatalogueManifest';
-    description: 'Top-level metadata for the JSON-LD ItemList catalogue file, including counts and provenance.';
+    description: 'Top-level metadata for the yukkkuri-pachinko-topics.jsonld catalogue file.';
     displayName: 'Catalogue Manifest';
     icon: {
       type: 'blueprint';
@@ -180,27 +171,26 @@ export interface CatalogueManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      blueprintRecords: $ObjectMetadata.Link<BlueprintRecord, false>;
-      provenanceRecords: $ObjectMetadata.Link<ProvenanceRecord, false>;
+      blueprintRecord: $ObjectMetadata.Link<BlueprintRecord, false>;
       topicEntries: $ObjectMetadata.Link<TopicEntry, true>;
       verificationRuns: $ObjectMetadata.Link<VerificationRun, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'manifestId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintId'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +206,21 @@ export interface CatalogueManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DistinctTopicCount'
+       *   display name: 'DistinctTopicIds'
        */
-      distinctTopicCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DuplicateCount'
-       */
-      duplicateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      distinctTopicIds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,33 +236,33 @@ export interface CatalogueManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceId'
+       *   display name: 'RepositoryAnchorId'
        */
-      provenanceId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopicCount'
+       *   display name: 'SnapshotCommit'
        */
-      topicCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      snapshotCommit: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalRows'
+       */
+      totalRows: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -285,16 +275,10 @@ export interface CatalogueManifest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationRunId'
-       */
-      verificationRunId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CatalogueManifest';
     status: 'ACTIVE';
-    titleProperty: 'manifestId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -304,7 +288,7 @@ export const CatalogueManifest = {
   type: 'object',
   apiName: 'CatalogueManifest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'manifestId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CatalogueManifest',

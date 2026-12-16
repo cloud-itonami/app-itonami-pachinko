@@ -17,24 +17,32 @@ import type {
 
 export namespace VerificationRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'exitCode'
     | 'governanceStatus'
     | 'isClean'
+    | 'ontologyVerificationState'
     | 'ranAt'
-    | 'scriptPath'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationRunId'
-    | 'violationCount';
+    | 'violationsFound';
 
   export interface Links {
     readonly catalogueManifest: CatalogueManifest.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +55,12 @@ export namespace VerificationRun {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,15 +88,21 @@ export namespace VerificationRun {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RanAt'
      */
     readonly ranAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScriptPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scriptPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,15 +118,9 @@ export namespace VerificationRun {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationRunId'
+     *   display name: 'ViolationsFound'
      */
-    readonly verificationRunId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViolationCount'
-     */
-    readonly violationCount: $PropType['integer'] | undefined;
+    readonly violationsFound: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,17 +142,17 @@ export interface VerificationRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VerificationRun';
-  primaryKeyApiName: 'verificationRunId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VerificationRun.ObjectSet;
     props: VerificationRun.Props;
     linksType: VerificationRun.Links;
     strictProps: VerificationRun.StrictProps;
-    requiredProps: 'verificationRunId';
+    requiredProps: 'entityId';
     apiName: 'VerificationRun';
-    description: 'A single execution of the verify-catalog.kotoba script against the catalogue, recording pass/fail state.';
-    displayName: 'Catalogue Verification Run';
+    description: 'A single execution of the kotoba catalogue verification script (scripts/verify-catalog.kotoba).';
+    displayName: 'Verification Run';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface VerificationRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       catalogueManifest: $ObjectMetadata.Link<CatalogueManifest, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'verificationRunId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +190,12 @@ export interface VerificationRun extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +223,21 @@ export interface VerificationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RanAt'
        */
       ranAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScriptPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      scriptPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,19 +253,13 @@ export interface VerificationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationRunId'
+       *   display name: 'ViolationsFound'
        */
-      verificationRunId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViolationCount'
-       */
-      violationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      violationsFound: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.VerificationRun';
     status: 'ACTIVE';
-    titleProperty: 'verificationRunId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const VerificationRun = {
   type: 'object',
   apiName: 'VerificationRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'verificationRunId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VerificationRun',

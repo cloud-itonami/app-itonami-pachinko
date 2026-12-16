@@ -17,10 +17,10 @@ export namespace registerBlueprint {
       nullable: false;
       type: 'string';
     };
-    blueprintName: {
-      displayName: 'BlueprintName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,6 +41,12 @@ export namespace registerBlueprint {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,8 +65,8 @@ export namespace registerBlueprint {
       nullable: false;
       type: 'string';
     };
-    language: {
-      displayName: 'Language';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -70,6 +76,12 @@ export namespace registerBlueprint {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,12 @@ export namespace registerBlueprint {
   };
 
   /**
-   * Creates or updates a BlueprintRecord with ISIC Rev.5 classification and domain metadata from blueprint.edn.
+   * Creates or updates a BlueprintRecord with ISIC Rev.5 classification for the repository.
    */
   export interface Params {
     readonly blueprintId: ActionParam.PrimitiveType<'string'>;
 
-    readonly blueprintName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +111,19 @@ export namespace registerBlueprint {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
 
-    readonly language?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerBlueprint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a BlueprintRecord with ISIC Rev.5 classification and domain metadata from blueprint.edn.
+     * Creates or updates a BlueprintRecord with ISIC Rev.5 classification for the repository.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBlueprint.Params,
@@ -132,29 +148,31 @@ export namespace registerBlueprint {
 }
 
 /**
- * Creates or updates a BlueprintRecord with ISIC Rev.5 classification and domain metadata from blueprint.edn.
+ * Creates or updates a BlueprintRecord with ISIC Rev.5 classification for the repository.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} blueprintId
- * @param {ActionParam.PrimitiveType<"string">} blueprintName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} domainSlug
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
- * @param {ActionParam.PrimitiveType<"string">} [language]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerBlueprint extends ActionDefinition<registerBlueprint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBlueprint';
-    description: 'Creates or updates a BlueprintRecord with ISIC Rev.5 classification and domain metadata from blueprint.edn.';
+    description: 'Creates or updates a BlueprintRecord with ISIC Rev.5 classification for the repository.';
     displayName: 'Register Blueprint';
     modifiedEntities: {
       BlueprintRecord: {

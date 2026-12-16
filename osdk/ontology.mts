@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,76 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-pachinko under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objTopicEntry = defineObject({
   apiName: "TopicEntry",
-  displayName: "Video Topic Entry",
-  pluralDisplayName: "Video Topic Entrys",
-  description: "A single row in the JSON-LD ItemList catalogue representing one video topic for the Yukkuri Pachinko channel.",
-  primaryKeyPropertyApiName: "topicEntryId",
-  titlePropertyApiName: "topicEntryId",
+  displayName: "Topic Entry",
+  pluralDisplayName: "Topic Entrys",
+  description: "A single video topic row from the yukkkuri-pachinko catalogue (576 rows, 531 distinct topicIds).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    topicEntryId: str(),
+    entityId: str(),
     topicId: str(),
+    machineName: str(),
     topicTitle: str(),
-    status: str(),
-    videoId: str(),
-    youtubeVideoId: str(),
-    publishedAt: ts(),
-    manifestId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isDuplicate: bool(),
+    cataloguePosition: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,52 +153,25 @@ export const objTopicEntry = defineObject({
 
 export const objMachineRecord = defineObject({
   apiName: "MachineRecord",
-  displayName: "Pachinko/Pachislot Machine",
-  pluralDisplayName: "Pachinko/Pachislot Machines",
-  description: "A pachinko or pachislot machine model from the source machine database used to generate topics.",
-  primaryKeyPropertyApiName: "machineId",
-  titlePropertyApiName: "machineId",
+  displayName: "Machine Record",
+  pluralDisplayName: "Machine Records",
+  description: "A pachinko or pachislot machine entry from the source machine database.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    machineId: str(),
-    machineName: str(),
+    entityId: str(),
+    machineCode: str(),
     machineType: str(),
-    manufacturer: str(),
     releaseYear: int(),
-    isActive: bool(),
-    topicEntryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCatalogueManifest = defineObject({
-  apiName: "CatalogueManifest",
-  displayName: "Catalogue Manifest",
-  pluralDisplayName: "Catalogue Manifests",
-  description: "Top-level metadata for the JSON-LD ItemList catalogue file, including counts and provenance.",
-  primaryKeyPropertyApiName: "manifestId",
-  titlePropertyApiName: "manifestId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    manifestId: str(),
-    cataloguePath: str(),
     topicCount: int(),
-    distinctTopicCount: int(),
-    duplicateCount: int(),
-    fileSizeBytes: int(),
-    generatedAt: ts(),
-    provenanceId: str(),
-    verificationRunId: str(),
-    blueprintId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -163,45 +181,23 @@ export const objProvenanceRecord = defineObject({
   apiName: "ProvenanceRecord",
   displayName: "Provenance Record",
   pluralDisplayName: "Provenance Records",
-  description: "Datom-level provenance entry recording the origin of a repository artifact, including source path and verification status.",
-  primaryKeyPropertyApiName: "provenanceId",
-  titlePropertyApiName: "provenanceId",
+  description: "A datom-level provenance assertion linking the catalogue to its origin repository path.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    provenanceId: str(),
+    entityId: str(),
     sourcePath: str(),
     originProject: str(),
     isVerified: bool(),
     recordedAt: ts(),
-    commitHash: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objVerificationRun = defineObject({
-  apiName: "VerificationRun",
-  displayName: "Catalogue Verification Run",
-  pluralDisplayName: "Catalogue Verification Runs",
-  description: "A single execution of the verify-catalog.kotoba script against the catalogue, recording pass/fail state.",
-  primaryKeyPropertyApiName: "verificationRunId",
-  titlePropertyApiName: "verificationRunId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    verificationRunId: str(),
-    scriptPath: str(),
-    exitCode: int(),
-    isClean: bool(),
-    ranAt: ts(),
-    violationCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -211,21 +207,76 @@ export const objBlueprintRecord = defineObject({
   apiName: "BlueprintRecord",
   displayName: "Blueprint Record",
   pluralDisplayName: "Blueprint Records",
-  description: "Classification and domain metadata from blueprint.edn used by the itonami registry.",
-  primaryKeyPropertyApiName: "blueprintId",
-  titlePropertyApiName: "blueprintId",
+  description: "An itonami blueprint.edn registration entry classifying the repository under ISIC Rev.5.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     blueprintId: str(),
-    blueprintName: str(),
     isicRev5Code: str(),
     domainSlug: str(),
-    language: str(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCatalogueManifest = defineObject({
+  apiName: "CatalogueManifest",
+  displayName: "Catalogue Manifest",
+  pluralDisplayName: "Catalogue Manifests",
+  description: "Top-level metadata for the yukkkuri-pachinko-topics.jsonld catalogue file.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cataloguePath: str(),
+    totalRows: int(),
+    distinctTopicIds: int(),
+    fileSizeBytes: int(),
+    snapshotCommit: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objVerificationRun = defineObject({
+  apiName: "VerificationRun",
+  displayName: "Verification Run",
+  pluralDisplayName: "Verification Runs",
+  description: "A single execution of the kotoba catalogue verification script (scripts/verify-catalog.kotoba).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    exitCode: int(),
+    isClean: bool(),
+    violationsFound: int(),
+    ranAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -251,7 +302,7 @@ export const linkTopicEntryBelongsToMachine = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "topicEntryId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkCatalogueManifestContainsTopicEntry = defineLink({
@@ -274,22 +325,22 @@ export const linkCatalogueManifestContainsTopicEntry = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "manifestId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkProvenanceRecordCoversCatalogue = defineLink({
-  apiName: "provenanceRecordCoversCatalogue",
+export const linkProvenanceRecordTracesToBlueprint = defineLink({
+  apiName: "provenanceRecordTracesToBlueprint",
   one: {
     object: objProvenanceRecord,
     metadata: {
-      apiName: "catalogueManifest",
-      displayName: "catalogueManifest",
-      pluralDisplayName: "catalogueManifest",
+      apiName: "blueprintRecord",
+      displayName: "blueprintRecord",
+      pluralDisplayName: "blueprintRecord",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCatalogueManifest,
+    object: objBlueprintRecord,
     metadata: {
       apiName: "provenanceRecords",
       displayName: "provenanceRecords",
@@ -297,11 +348,11 @@ export const linkProvenanceRecordCoversCatalogue = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "provenanceId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkVerificationRunValidatesCatalogue = defineLink({
-  apiName: "verificationRunValidatesCatalogue",
+export const linkVerificationRunValidatesManifest = defineLink({
+  apiName: "verificationRunValidatesManifest",
   one: {
     object: objVerificationRun,
     metadata: {
@@ -320,43 +371,89 @@ export const linkVerificationRunValidatesCatalogue = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "verificationRunId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkBlueprintRecordClassifiesCatalogue = defineLink({
-  apiName: "blueprintRecordClassifiesCatalogue",
+export const linkBlueprintRecordClassifiesManifest = defineLink({
+  apiName: "blueprintRecordClassifiesManifest",
   one: {
     object: objBlueprintRecord,
     metadata: {
-      apiName: "catalogueManifest",
-      displayName: "catalogueManifest",
-      pluralDisplayName: "catalogueManifest",
+      apiName: "catalogueManifests",
+      displayName: "catalogueManifests",
+      pluralDisplayName: "catalogueManifests",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCatalogueManifest,
     metadata: {
-      apiName: "blueprintRecords",
-      displayName: "blueprintRecords",
-      pluralDisplayName: "blueprintRecords",
+      apiName: "blueprintRecord",
+      displayName: "blueprintRecord",
+      pluralDisplayName: "blueprintRecord",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "blueprintId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "pachinkoTopicCatalogueToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "pachinkoTopicCatalogueGovernedRecords",
+      displayName: "pachinkoTopicCatalogueGovernedRecords",
+      pluralDisplayName: "pachinkoTopicCatalogueGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTopicEntry,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "pachinkoTopicCatalogueToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "pachinkoTopicCatalogueDomainItems",
+      displayName: "pachinkoTopicCatalogueDomainItems",
+      pluralDisplayName: "pachinkoTopicCatalogueDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTopicEntry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionFlagDuplicateTopicEntry = defineCreateObjectAction({
   objectType: objTopicEntry,
   apiName: "flag-duplicate-topic-entry",
   displayName: "Flag Duplicate Topic Entry",
-  description: "Marks a TopicEntry as a duplicate by setting isDuplicate to true when its topicId matches another entry.",
+  description: "Marks a TopicEntry as duplicate when its topicId already exists in the catalogue.",
   status: "active",
   parameterConfiguration: {
-    topicEntryId: reqStr(),
+    entityId: reqStr(),
     topicId: reqStr(),
+    machineName: reqStr(),
     topicTitle: reqStr(),
-    status: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -369,51 +466,13 @@ export const actionPublishTopicEntry = defineCreateObjectAction({
   objectType: objTopicEntry,
   apiName: "publish-topic-entry",
   displayName: "Publish Topic Entry",
-  description: "Updates a TopicEntry from pending status to published, setting videoId, youtubeVideoId, and publishedAt.",
+  description: "Promotes a TopicEntry from draft to published state within the catalogue.",
   status: "active",
   parameterConfiguration: {
-    topicEntryId: reqStr(),
+    entityId: reqStr(),
     topicId: reqStr(),
+    machineName: reqStr(),
     topicTitle: reqStr(),
-    status: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunCatalogueVerification = defineCreateObjectAction({
-  objectType: objVerificationRun,
-  apiName: "run-catalogue-verification",
-  displayName: "Run Catalogue Verification",
-  description: "Creates a new VerificationRun record capturing the exit code and violation count from verify-catalog.kotoba.",
-  status: "active",
-  parameterConfiguration: {
-    verificationRunId: reqStr(),
-    scriptPath: reqStr(),
-    exitCode: reqInt(),
-    isClean: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyProvenancePath = defineCreateObjectAction({
-  objectType: objProvenanceRecord,
-  apiName: "verify-provenance-path",
-  displayName: "Verify Provenance Path",
-  description: "Attempts to resolve the originProject path from this checkout and updates isVerified accordingly.",
-  status: "active",
-  parameterConfiguration: {
-    provenanceId: reqStr(),
-    sourcePath: reqStr(),
-    originProject: reqStr(),
-    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -426,13 +485,51 @@ export const actionRegisterBlueprint = defineCreateObjectAction({
   objectType: objBlueprintRecord,
   apiName: "register-blueprint",
   displayName: "Register Blueprint",
-  description: "Creates or updates a BlueprintRecord with ISIC Rev.5 classification and domain metadata from blueprint.edn.",
+  description: "Creates or updates a BlueprintRecord with ISIC Rev.5 classification for the repository.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     blueprintId: reqStr(),
-    blueprintName: reqStr(),
     isicRev5Code: reqStr(),
     domainSlug: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunCatalogueVerification = defineCreateObjectAction({
+  objectType: objVerificationRun,
+  apiName: "run-catalogue-verification",
+  displayName: "Run Catalogue Verification",
+  description: "Executes scripts/verify-catalog.kotoba and records the exit code and violation count.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    exitCode: reqInt(),
+    isClean: reqBool(),
+    violationsFound: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyProvenancePath = defineCreateObjectAction({
+  objectType: objProvenanceRecord,
+  apiName: "verify-provenance-path",
+  displayName: "Verify Provenance Path",
+  description: "Attempts to resolve the origin project path and sets isVerified accordingly.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sourcePath: reqStr(),
+    originProject: reqStr(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

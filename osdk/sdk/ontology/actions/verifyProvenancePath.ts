@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyProvenancePath {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    commitHash: {
-      displayName: 'CommitHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -28,6 +28,12 @@ export namespace verifyProvenancePath {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,14 +53,14 @@ export namespace verifyProvenancePath {
       nullable: false;
       type: 'boolean';
     };
-    originProject: {
-      displayName: 'OriginProject';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    provenanceId: {
-      displayName: 'ProvenanceId';
+    originProject: {
+      displayName: 'OriginProject';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -64,6 +70,12 @@ export namespace verifyProvenancePath {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sourcePath: {
       displayName: 'SourcePath';
@@ -86,14 +98,16 @@ export namespace verifyProvenancePath {
   };
 
   /**
-   * Attempts to resolve the originProject path from this checkout and updates isVerified accordingly.
+   * Attempts to resolve the origin project path and sets isVerified accordingly.
    */
   export interface Params {
-    readonly commitHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -101,11 +115,13 @@ export namespace verifyProvenancePath {
 
     readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly originProject: ActionParam.PrimitiveType<'string'>;
 
-    readonly provenanceId: ActionParam.PrimitiveType<'string'>;
-
     readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourcePath: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace verifyProvenancePath {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Attempts to resolve the originProject path from this checkout and updates isVerified accordingly.
+     * Attempts to resolve the origin project path and sets isVerified accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyProvenancePath.Params,
@@ -132,21 +148,23 @@ export namespace verifyProvenancePath {
 }
 
 /**
- * Attempts to resolve the originProject path from this checkout and updates isVerified accordingly.
+ * Attempts to resolve the origin project path and sets isVerified accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [commitHash]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} originProject
- * @param {ActionParam.PrimitiveType<"string">} provenanceId
  * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourcePath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace verifyProvenancePath {
 export interface verifyProvenancePath extends ActionDefinition<verifyProvenancePath.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyProvenancePath';
-    description: 'Attempts to resolve the originProject path from this checkout and updates isVerified accordingly.';
+    description: 'Attempts to resolve the origin project path and sets isVerified accordingly.';
     displayName: 'Verify Provenance Path';
     modifiedEntities: {
       ProvenanceRecord: {

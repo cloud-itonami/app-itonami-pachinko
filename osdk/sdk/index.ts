@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   BlueprintRecord,
   CatalogueManifest,
+  RepositoryAnchor,
   MachineRecord,
+  SekaiShushuDomain,
   ProvenanceRecord,
   TopicEntry,
   VerificationRun,

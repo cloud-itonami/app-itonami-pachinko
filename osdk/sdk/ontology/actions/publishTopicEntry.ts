@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishTopicEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cataloguePosition: {
+      displayName: 'CataloguePosition';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,12 @@ export namespace publishTopicEntry {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,28 +53,28 @@ export namespace publishTopicEntry {
       nullable: false;
       type: 'string';
     };
-    manifestId: {
-      displayName: 'ManifestId';
+    isDuplicate: {
+      displayName: 'IsDuplicate';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'boolean';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
+    machineName: {
+      displayName: 'MachineName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    topicEntryId: {
-      displayName: 'TopicEntryId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     topicId: {
@@ -83,39 +101,33 @@ export namespace publishTopicEntry {
       nullable: false;
       type: 'string';
     };
-    videoId: {
-      displayName: 'VideoId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    youtubeVideoId: {
-      displayName: 'YoutubeVideoId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Updates a TopicEntry from pending status to published, setting videoId, youtubeVideoId, and publishedAt.
+   * Promotes a TopicEntry from draft to published state within the catalogue.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cataloguePosition?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly manifestId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isDuplicate?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly machineName: ActionParam.PrimitiveType<'string'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly topicEntryId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly topicId: ActionParam.PrimitiveType<'string'>;
 
@@ -124,16 +136,12 @@ export namespace publishTopicEntry {
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly videoId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly youtubeVideoId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates a TopicEntry from pending status to published, setting videoId, youtubeVideoId, and publishedAt.
+     * Promotes a TopicEntry from draft to published state within the catalogue.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishTopicEntry.Params,
@@ -148,31 +156,32 @@ export namespace publishTopicEntry {
 }
 
 /**
- * Updates a TopicEntry from pending status to published, setting videoId, youtubeVideoId, and publishedAt.
+ * Promotes a TopicEntry from draft to published state within the catalogue.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [cataloguePosition]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [manifestId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} topicEntryId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDuplicate]
+ * @param {ActionParam.PrimitiveType<"string">} machineName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} topicId
  * @param {ActionParam.PrimitiveType<"string">} topicTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [videoId]
- * @param {ActionParam.PrimitiveType<"string">} [youtubeVideoId]
  */
 export interface publishTopicEntry extends ActionDefinition<publishTopicEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishTopicEntry';
-    description: 'Updates a TopicEntry from pending status to published, setting videoId, youtubeVideoId, and publishedAt.';
+    description: 'Promotes a TopicEntry from draft to published state within the catalogue.';
     displayName: 'Publish Topic Entry';
     modifiedEntities: {
       TopicEntry: {

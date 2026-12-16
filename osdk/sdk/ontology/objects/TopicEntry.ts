@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MachineRecord } from './MachineRecord.js';
 import type { CatalogueManifest } from './CatalogueManifest.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,27 +20,42 @@ import type {
 
 export namespace TopicEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'cataloguePosition'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manifestId'
-    | 'publishedAt'
-    | 'status'
-    | 'topicEntryId'
+    | 'isDuplicate'
+    | 'machineName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'topicId'
     | 'topicTitle'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'videoId'
-    | 'youtubeVideoId';
+    | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly catalogueManifest: $SingleLinkAccessor<CatalogueManifest>;
     readonly machineRecord: MachineRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CataloguePosition'
+     */
+    readonly cataloguePosition: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +71,12 @@ export namespace TopicEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,27 +89,27 @@ export namespace TopicEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'IsDuplicate'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly isDuplicate: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'MachineName'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly machineName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopicEntryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly topicEntryId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,18 +134,6 @@ export namespace TopicEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VideoId'
-     */
-    readonly videoId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YoutubeVideoId'
-     */
-    readonly youtubeVideoId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,17 +155,17 @@ export interface TopicEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TopicEntry';
-  primaryKeyApiName: 'topicEntryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TopicEntry.ObjectSet;
     props: TopicEntry.Props;
     linksType: TopicEntry.Links;
     strictProps: TopicEntry.StrictProps;
-    requiredProps: 'topicEntryId';
+    requiredProps: 'entityId';
     apiName: 'TopicEntry';
-    description: 'A single row in the JSON-LD ItemList catalogue representing one video topic for the Yukkuri Pachinko channel.';
-    displayName: 'Video Topic Entry';
+    description: 'A single video topic row from the yukkkuri-pachinko catalogue (576 rows, 531 distinct topicIds).';
+    displayName: 'Topic Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,19 +173,33 @@ export interface TopicEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       catalogueManifest: $ObjectMetadata.Link<CatalogueManifest, false>;
       machineRecord: $ObjectMetadata.Link<MachineRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'topicEntryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CataloguePosition'
+       */
+      cataloguePosition: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,6 +215,12 @@ export interface TopicEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,27 +233,27 @@ export interface TopicEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'IsDuplicate'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      isDuplicate: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'MachineName'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      machineName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'OntologyVerificationState'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopicEntryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      topicEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,22 +278,10 @@ export interface TopicEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VideoId'
-       */
-      videoId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YoutubeVideoId'
-       */
-      youtubeVideoId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TopicEntry';
     status: 'ACTIVE';
-    titleProperty: 'topicEntryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +291,7 @@ export const TopicEntry = {
   type: 'object',
   apiName: 'TopicEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'topicEntryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TopicEntry',
